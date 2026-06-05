@@ -157,7 +157,7 @@ export default function AIChatBot() {
     <div className="max-w-4xl mx-auto px-4">
       <div className="mb-4 md:mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center">
-          <div className="w-10 h-10 md:w-12 md:h-12 bg-gradient-to-br from-green-500 to-green-700 rounded-xl flex items-center justify-center mr-3 md:mr-4">
+          <div className="w-10 h-10 md:w-12 md:h-12 bg-[#3cdd74] rounded-xl flex items-center justify-center mr-3 md:mr-4">
             <MessageCircle className="w-5 h-5 md:w-6 md:h-6 text-white" />
           </div>
           <div>
@@ -180,7 +180,7 @@ export default function AIChatBot() {
       <Card className="h-[calc(100vh-200px)] md:h-[600px] flex flex-col shadow-xl border-0 bg-white/80 backdrop-blur-sm">
         <CardHeader className="border-b pb-3 md:pb-4">
           <CardTitle className="flex items-center gap-2 text-base md:text-lg">
-            <Bot className="w-4 h-4 md:w-5 md:h-5 text-green-600" />
+            <Bot className="w-4 h-4 md:w-5 md:h-5 text-[#3cdd74]" />
             Chat with AI Assistant
           </CardTitle>
         </CardHeader>
@@ -191,12 +191,12 @@ export default function AIChatBot() {
               <div
                 className={`max-w-[85%] md:max-w-[80%] p-3 md:p-4 rounded-xl ${
                   message.isUser
-                    ? "bg-gradient-to-r from-green-500 to-green-600 text-white"
+                    ? "bg-[#3cdd74] text-white"
                     : "bg-gray-50 border border-gray-200"
                 }`}
               >
                 <div className="flex items-start gap-2 md:gap-3">
-                  {!message.isUser && <Bot className="w-4 h-4 md:w-5 md:h-5 mt-1 text-green-600 flex-shrink-0" />}
+                  {!message.isUser && <Bot className="w-4 h-4 md:w-5 md:h-5 mt-1 text-[#3cdd74] flex-shrink-0" />}
                   <div className="flex-1 min-w-0">
                     {message.isUser ? (
                       <p className="text-white text-sm md:text-base break-words">{message.text}</p>
@@ -219,15 +219,15 @@ export default function AIChatBot() {
             <div className="flex justify-start">
               <div className="max-w-[85%] md:max-w-[80%] p-3 md:p-4 rounded-xl bg-gray-50 border border-gray-200">
                 <div className="flex items-center gap-2 md:gap-3">
-                  <Bot className="w-4 h-4 md:w-5 md:h-5 text-green-600" />
+                  <Bot className="w-4 h-4 md:w-5 md:h-5 text-[#3cdd74]" />
                   <div className="flex space-x-1">
-                    <div className="w-2 h-2 bg-green-500 rounded-full animate-bounce"></div>
+                    <div className="w-2 h-2 bg-[#3cdd74] rounded-full animate-bounce"></div>
                     <div
-                      className="w-2 h-2 bg-green-500 rounded-full animate-bounce"
+                      className="w-2 h-2 bg-[#3cdd74] rounded-full animate-bounce"
                       style={{ animationDelay: "0.1s" }}
                     ></div>
                     <div
-                      className="w-2 h-2 bg-green-500 rounded-full animate-bounce"
+                      className="w-2 h-2 bg-[#3cdd74] rounded-full animate-bounce"
                       style={{ animationDelay: "0.2s" }}
                     ></div>
                   </div>
@@ -248,7 +248,7 @@ export default function AIChatBot() {
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="Ask me about your health..."
-                className="flex-1 border-2 focus:border-green-300 text-sm md:text-base pr-12"
+                className="flex-1 border-2 focus:border-[#3cdd74]/50 text-sm md:text-base pr-12"
                 onKeyPress={(e) => e.key === "Enter" && !isLoading && handleSend()}
                 disabled={isLoading}
               />
@@ -259,7 +259,7 @@ export default function AIChatBot() {
             <Button
               onClick={handleSend}
               disabled={isLoading || !input.trim()}
-              className="bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 px-4 md:px-6 py-2"
+              className="bg-[#3cdd74] hover:bg-[#2bb85e] px-4 md:px-6 py-2"
               size="sm"
             >
               {isLoading ? (

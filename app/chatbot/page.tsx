@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function ChatbotPage() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-green-50 via-emerald-50 to-teal-50">
+    <div className="min-h-screen bg-[#edfaf2]">
       <Header />
       <main className="container mx-auto px-4 py-8">
         <AIChatBot />

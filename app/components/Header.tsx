@@ -11,14 +11,24 @@ export default function Header() {
   const pathname = usePathname()
   const [isMenuOpen, setIsMenuOpen] = useState(false)
 
+  // Don't show the sticky header on the landing page hero
+  // (the hero has its own inline nav)
+  const isLanding = pathname === "/"
+
   return (
-    <header className="sticky top-0 z-50 w-full border-b bg-white/95 backdrop-blur-xl">
+    <header
+      className={`sticky top-0 z-50 w-full border-b backdrop-blur-xl ${
+        isLanding
+          ? "bg-[#edfaf2]/95 border-[#3cdd74]/10"
+          : "bg-white/95 border-[#3cdd74]/10"
+      }`}
+    >
       <div className="container flex h-16 items-center justify-between px-4">
         <Link href="/" className="flex items-center space-x-2">
-          <div className="rounded-full bg-green-600 p-2">
+          <div className="rounded-full bg-[#3cdd74] p-2">
             <div className="h-6 w-6 rounded-full bg-white" />
           </div>
-          <span className="text-xl md:text-2xl font-bold text-green-800">Qure</span>
+          <span className="text-xl md:text-2xl font-bold text-gray-800">Qure</span>
         </Link>
 
         {/* Desktop Search */}
@@ -27,9 +37,9 @@ export default function Header() {
             <Input
               type="search"
               placeholder="Search your symptoms"
-              className="w-full pl-4 pr-12 h-11 bg-green-100/50 border-green-200 focus:border-green-300 focus:ring-green-300"
+              className="w-full pl-4 pr-12 h-11 bg-[#edfaf2] border-[#3cdd74]/20 focus:border-[#3cdd74]/50 focus:ring-[#3cdd74]/30"
             />
-            <button className="absolute right-3 top-1/2 -translate-y-1/2 text-green-600 hover:text-green-700 transition-colors">
+            <button className="absolute right-3 top-1/2 -translate-y-1/2 text-[#3cdd74] hover:text-[#2bb85e] transition-colors">
               <Mic className="h-5 w-5" />
             </button>
           </div>
@@ -39,31 +49,25 @@ export default function Header() {
         <nav className="hidden md:flex items-center space-x-4">
           <Link
             href="/"
-            className={`text-gray-700 hover:text-green-600 transition-colors ${pathname === "/" ? "font-bold" : ""}`}
+            className={`text-gray-600 hover:text-[#3cdd74] transition-colors ${pathname === "/" ? "font-bold text-[#3cdd74]" : ""}`}
           >
             Home
           </Link>
           <Link
-            href="/calendar"
-            className={`text-gray-700 hover:text-green-600 transition-colors ${pathname === "/calendar" ? "font-bold" : ""}`}
+            href="/medimap"
+            className={`text-gray-600 hover:text-[#3cdd74] transition-colors ${pathname === "/medimap" ? "font-bold text-[#3cdd74]" : ""}`}
           >
-            Calendar
-          </Link>
-          <Link
-            href="/allergy"
-            className={`text-gray-700 hover:text-green-600 transition-colors ${pathname === "/allergy" ? "font-bold" : ""}`}
-          >
-            Allergy
+            MediMap
           </Link>
           <Link
             href="/chatbot"
-            className={`text-gray-700 hover:text-green-600 transition-colors ${pathname === "/chatbot" ? "font-bold" : ""}`}
+            className={`text-gray-600 hover:text-[#3cdd74] transition-colors ${pathname === "/chatbot" ? "font-bold text-[#3cdd74]" : ""}`}
           >
             ChatBot
           </Link>
           <Link
             href="/symptoms"
-            className={`text-gray-700 hover:text-green-600 transition-colors ${pathname === "/symptoms" ? "font-bold" : ""}`}
+            className={`text-gray-600 hover:text-[#3cdd74] transition-colors ${pathname === "/symptoms" ? "font-bold text-[#3cdd74]" : ""}`}
           >
             Symptoms
           </Link>
@@ -77,16 +81,16 @@ export default function Header() {
 
       {/* Mobile Menu */}
       {isMenuOpen && (
-        <div className="md:hidden border-t bg-white/95 backdrop-blur-xl">
+        <div className="md:hidden border-t border-[#3cdd74]/10 bg-white/95 backdrop-blur-xl">
           <div className="container px-4 py-4 space-y-4">
             {/* Mobile Search */}
             <div className="relative">
               <Input
                 type="search"
                 placeholder="Search your symptoms"
-                className="w-full pl-4 pr-12 h-11 bg-green-100/50 border-green-200 focus:border-green-300 focus:ring-green-300"
+                className="w-full pl-4 pr-12 h-11 bg-[#edfaf2] border-[#3cdd74]/20 focus:border-[#3cdd74]/50 focus:ring-[#3cdd74]/30"
               />
-              <button className="absolute right-3 top-1/2 -translate-y-1/2 text-green-600 hover:text-green-700 transition-colors">
+              <button className="absolute right-3 top-1/2 -translate-y-1/2 text-[#3cdd74] hover:text-[#2bb85e] transition-colors">
                 <Mic className="h-5 w-5" />
               </button>
             </div>
@@ -95,35 +99,28 @@ export default function Header() {
             <nav className="flex flex-col space-y-2">
               <Link
                 href="/"
-                className={`px-3 py-2 rounded-md text-gray-700 hover:text-green-600 hover:bg-green-50 transition-colors ${pathname === "/" ? "font-bold bg-green-50 text-green-600" : ""}`}
+                className={`px-3 py-2 rounded-md text-gray-600 hover:text-[#3cdd74] hover:bg-[#edfaf2] transition-colors ${pathname === "/" ? "font-bold bg-[#edfaf2] text-[#3cdd74]" : ""}`}
                 onClick={() => setIsMenuOpen(false)}
               >
                 Home
               </Link>
               <Link
-                href="/calendar"
-                className={`px-3 py-2 rounded-md text-gray-700 hover:text-green-600 hover:bg-green-50 transition-colors ${pathname === "/calendar" ? "font-bold bg-green-50 text-green-600" : ""}`}
+                href="/medimap"
+                className={`px-3 py-2 rounded-md text-gray-600 hover:text-[#3cdd74] hover:bg-[#edfaf2] transition-colors ${pathname === "/medimap" ? "font-bold bg-[#edfaf2] text-[#3cdd74]" : ""}`}
                 onClick={() => setIsMenuOpen(false)}
               >
-                Calendar
-              </Link>
-              <Link
-                href="/allergy"
-                className={`px-3 py-2 rounded-md text-gray-700 hover:text-green-600 hover:bg-green-50 transition-colors ${pathname === "/allergy" ? "font-bold bg-green-50 text-green-600" : ""}`}
-                onClick={() => setIsMenuOpen(false)}
-              >
-                Allergy
+                MediMap
               </Link>
               <Link
                 href="/chatbot"
-                className={`px-3 py-2 rounded-md text-gray-700 hover:text-green-600 hover:bg-green-50 transition-colors ${pathname === "/chatbot" ? "font-bold bg-green-50 text-green-600" : ""}`}
+                className={`px-3 py-2 rounded-md text-gray-600 hover:text-[#3cdd74] hover:bg-[#edfaf2] transition-colors ${pathname === "/chatbot" ? "font-bold bg-[#edfaf2] text-[#3cdd74]" : ""}`}
                 onClick={() => setIsMenuOpen(false)}
               >
                 ChatBot
               </Link>
               <Link
                 href="/symptoms"
-                className={`px-3 py-2 rounded-md text-gray-700 hover:text-green-600 hover:bg-green-50 transition-colors ${pathname === "/symptoms" ? "font-bold bg-green-50 text-green-600" : ""}`}
+                className={`px-3 py-2 rounded-md text-gray-600 hover:text-[#3cdd74] hover:bg-[#edfaf2] transition-colors ${pathname === "/symptoms" ? "font-bold bg-[#edfaf2] text-[#3cdd74]" : ""}`}
                 onClick={() => setIsMenuOpen(false)}
               >
                 Symptoms

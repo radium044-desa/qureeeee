@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function SymptomsPage() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-50 via-indigo-50 to-blue-50">
+    <div className="min-h-screen bg-[#edfaf2]">
       <Header />
       <main className="container mx-auto px-4 py-8">
         <SymptomSearch />
