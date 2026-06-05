@@ -1,15 +1,15 @@
 {
   "app\\components\\MediMap.tsx -> leaflet": {
-    "id": 5971,
+    "id": "app\\components\\MediMap.tsx -> leaflet",
     "files": [
-      "static/chunks/ed48eaa7.5fd1a16d071ba3c0.js"
+      "static/chunks/_app-pages-browser_node_modules_pnpm_leaflet_1_9_4_node_modules_leaflet_dist_leaflet-src_js.js"
     ]
   },
   "app\\components\\MediMap.tsx -> leaflet/dist/leaflet.css": {
-    "id": 3443,
+    "id": "app\\components\\MediMap.tsx -> leaflet/dist/leaflet.css",
     "files": [
-      "static/css/857aa62baa17c894.css",
-      "static/chunks/443.41bb8449a30f1358.js"
+      "static/css/_app-pages-browser_node_modules_pnpm_leaflet_1_9_4_node_modules_leaflet_dist_leaflet_css.css",
+      "static/chunks/_app-pages-browser_node_modules_pnpm_leaflet_1_9_4_node_modules_leaflet_dist_leaflet_css.js"
     ]
   }
 }

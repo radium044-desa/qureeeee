@@ -1,11 +1,8 @@
 {
   "/_not-found/page": "app/_not-found/page.js",
-  "/api/medical-reminder/route": "app/api/medical-reminder/route.js",
-  "/api/allergy-check/route": "app/api/allergy-check/route.js",
-  "/api/symptom-search/route": "app/api/symptom-search/route.js",
   "/page": "app/page.js",
-  "/api/chatbot/route": "app/api/chatbot/route.js",
-  "/medimap/page": "app/medimap/page.js",
   "/symptoms/page": "app/symptoms/page.js",
-  "/chatbot/page": "app/chatbot/page.js"
+  "/chatbot/page": "app/chatbot/page.js",
+  "/medimap/page": "app/medimap/page.js",
+  "/api/chatbot/route": "app/api/chatbot/route.js"
 }
