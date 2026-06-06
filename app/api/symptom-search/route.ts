@@ -1,26 +1,30 @@
 import { GoogleGenerativeAI } from "@google/generative-ai"
 
-const genAI = new GoogleGenerativeAI("AIzaSyBVpWhhn4M-prGDpXjI4sCpoKQN7RM6S_I")
+const genAI = new GoogleGenerativeAI("AQ.Ab8RN6I3g0tHfHUeIVgkpX1cOhdiU6rz3Neswi7K44ck3UKFMA")
 
 export async function POST(req: Request) {
   try {
     const { symptom } = await req.json()
 
-    const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" })
+    const model = genAI.getGenerativeModel({ model: "gemini-3.5-flash" })
 
-    const prompt = `You are a helpful medical assistant. A user has reported the following symptom: "${symptom}". Please provide a brief list of possible causes and when they should consider seeking medical attention. Remember the saying, "when hearing hoofbeats, think horses, not zebras.", as in, you should not go for the wildest diseases, or the rarest for the symptoms they input, as this causes fear. You must give the most likely diseases, and not scare the user. Also include the likelihood of each result. Be clean and concise, with no extra text, except the probable causes. 
+    const prompt = `You are Qure, an AI-powered healthcare intelligence assistant. A user has reported the following symptom: "${symptom}". 
+Please provide a brief list of possible causes, the likelihood of each, and when they should consider seeking medical attention. 
+Remember the saying, "when hearing hoofbeats, think horses, not zebras." Give the most likely conditions and do not unnecessarily scare the user.
+You must be realistic, and not suggest ailments as likely when they might not be the cause. Always go with the simplest and most likely possible conclusion.
+You are also based in India, so therefore give India specific data.
 
 IMPORTANT: Return ONLY valid JSON without any markdown formatting, code blocks, or backticks. The response should start with { and end with }.
 
-Output your response in the following JSON structure:
+Output your response in the exact following JSON structure:
 {
   "possibleCauses": [
     {
-      "cause": "string",
+      "cause": "string (name of the condition)",
       "likelihood": "string (e.g., 'Very likely', 'Likely', 'Possible', 'Unlikely')"
     }
   ],
-  "whenToSeekMedicalAttention": "string"
+  "whenToSeekMedicalAttention": "string (Guidance on urgency and when to see a doctor. Include transparent reasoning for this assessment. You may use simple markdown formatting like bolding or bullet points for readability.)"
 }`
 
     const result = await model.generateContent(prompt)
@@ -66,3 +70,4 @@ Output your response in the following JSON structure:
     })
   }
 }
+

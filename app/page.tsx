@@ -1,7 +1,6 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import Footer from "./components/Footer"
 import { motion } from "framer-motion"
 import {
   MapPin,
@@ -72,7 +71,7 @@ export default function Home() {
         />
 
         {/* Inline navigation for the hero (About / Info / Tools) */}
-        <nav className="relative z-10 flex items-center justify-center gap-10 pt-8 pb-4">
+        <nav className="relative z-10 flex flex-wrap items-center justify-center gap-6 sm:gap-10 pt-8 pb-4 px-4">
           <Link
             href="#about"
             className="text-gray-700 hover:text-[#2bb85e] transition-colors font-medium text-[15px] tracking-wide"
@@ -101,14 +100,14 @@ export default function Home() {
             transition={{ duration: 0.8, delay: 0.2 }}
             className="text-center"
           >
-            <h1 className="text-6xl md:text-8xl font-black leading-tight mb-2 text-gray-900">
+            <h1 className="text-4xl sm:text-6xl md:text-8xl font-black leading-tight mb-2 text-gray-900">
               Welcome to
             </h1>
-            <h1 className="text-6xl md:text-8xl font-black leading-tight text-[#3cdd74] italic">
+            <h1 className="text-4xl sm:text-6xl md:text-8xl font-black leading-tight text-[#3cdd74] italic">
               Qure
             </h1>
             <p className="mt-6 text-lg md:text-xl text-gray-500 italic font-medium">
-              &ldquo;सर्वे सन्तु निरामयाः&rdquo;
+              &ldquo;Healthcare made efficient&rdquo;
             </p>
           </motion.div>
 
@@ -129,15 +128,15 @@ export default function Home() {
           ABOUT SECTION
           ============================================ */}
       <section id="about" className="py-24 bg-white">
-        <div className="container mx-auto px-4">
+        <div className="w-full max-w-[1400px] 2xl:max-w-[1800px] mx-auto px-4 md:px-8">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="max-w-3xl mx-auto text-center"
+            className="max-w-4xl mx-auto text-center"
           >
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-800 mb-8">
+            <h2 className="text-4xl md:text-5xl font-black text-gray-900 mb-8">
               Your Health, <span className="text-[#3cdd74]">Reimagined</span>
             </h2>
             <p className="text-lg text-gray-500 leading-relaxed">
@@ -153,7 +152,7 @@ export default function Home() {
           FEATURES SECTION (3 cards: MediMap, ChatBot, Symptoms)
           ============================================ */}
       <section id="features" className="py-24 bg-[#edfaf2]">
-        <div className="container mx-auto px-4">
+        <div className="w-full max-w-[1400px] 2xl:max-w-[1800px] mx-auto px-4 md:px-8">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -161,15 +160,15 @@ export default function Home() {
             transition={{ duration: 0.8 }}
             className="text-center mb-16"
           >
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-800 mb-6">
+            <h2 className="text-4xl md:text-5xl font-black text-gray-900 mb-6">
               Powerful Health Tools
             </h2>
-            <p className="text-lg text-gray-500 max-w-3xl mx-auto">
+            <p className="text-lg text-gray-500 max-w-4xl mx-auto">
               A focused suite of tools designed to help you manage your health with precision and confidence.
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 w-full mx-auto">
             <FeatureCard
               icon={MapPin}
               title="MediMap"
@@ -201,8 +200,8 @@ export default function Home() {
           PRIVACY & DATA SECTION
           ============================================ */}
       <section id="info" className="py-24 bg-white">
-        <div className="container mx-auto px-4">
-          <div className="max-w-6xl mx-auto">
+        <div className="w-full max-w-[1400px] 2xl:max-w-[1800px] mx-auto px-4 md:px-8">
+          <div className="w-full mx-auto">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -210,16 +209,16 @@ export default function Home() {
               transition={{ duration: 0.8 }}
               className="text-center mb-16"
             >
-              <h2 className="text-4xl md:text-5xl font-bold text-gray-800 mb-6">
+              <h2 className="text-4xl md:text-5xl font-black text-gray-900 mb-6">
                 Your Data, Your Control
               </h2>
-              <p className="text-lg text-gray-500 max-w-3xl mx-auto">
+              <p className="text-lg text-gray-500 max-w-4xl mx-auto">
                 Built with privacy-first principles. Your health data stays on your device with
                 advanced local storage and optional cloud sync.
               </p>
             </motion.div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center xl:gap-24">
               <motion.div
                 initial={{ opacity: 0, x: -50 }}
                 whileInView={{ opacity: 1, x: 0 }}
@@ -270,40 +269,40 @@ export default function Home() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.8 }}
               >
-                <div className="bg-gradient-to-br from-[#3cdd74] to-[#1a9a4a] rounded-3xl p-8 text-white shadow-2xl">
-                  <h3 className="text-3xl font-bold mb-6">Advanced AI Health Intelligence</h3>
+                <div className="bg-white rounded-2xl p-8 border border-gray-200 shadow-sm">
+                  <h3 className="text-3xl font-black text-gray-900 mb-6">Advanced AI Health Intelligence</h3>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div className="space-y-4">
                       <div className="flex items-center gap-3">
-                        <Brain className="w-6 h-6 text-green-200" />
-                        <span className="font-semibold">Custom LLaMa AI Integration</span>
+                        <Brain className="w-6 h-6 text-[#3cdd74]" />
+                        <span className="font-semibold text-gray-700">Sarvam AI Integration</span>
                       </div>
                       <div className="flex items-center gap-3">
-                        <MapPin className="w-6 h-6 text-green-200" />
-                        <span className="font-semibold">Hospital Finder</span>
+                        <MapPin className="w-6 h-6 text-[#3cdd74]" />
+                        <span className="font-semibold text-gray-700">Hospital Finder</span>
                       </div>
                       <div className="flex items-center gap-3">
-                        <Activity className="w-6 h-6 text-green-200" />
-                        <span className="font-semibold">Symptom Analysis</span>
+                        <Activity className="w-6 h-6 text-[#3cdd74]" />
+                        <span className="font-semibold text-gray-700">Symptom Analysis</span>
                       </div>
                     </div>
                     <div className="space-y-4">
                       <div className="flex items-center gap-3">
-                        <Search className="w-6 h-6 text-green-200" />
-                        <span className="font-semibold">Nearby Facilities</span>
+                        <Search className="w-6 h-6 text-[#3cdd74]" />
+                        <span className="font-semibold text-gray-700">Nearby Facilities</span>
                       </div>
                       <div className="flex items-center gap-3">
-                        <MessageSquare className="w-6 h-6 text-green-200" />
-                        <span className="font-semibold">Personalized Insights</span>
+                        <MessageSquare className="w-6 h-6 text-[#3cdd74]" />
+                        <span className="font-semibold text-gray-700">Personalized Insights</span>
                       </div>
                       <div className="flex items-center gap-3">
-                        <Heart className="w-6 h-6 text-green-200" />
-                        <span className="font-semibold">Health Tracking</span>
+                        <Heart className="w-6 h-6 text-[#3cdd74]" />
+                        <span className="font-semibold text-gray-700">Health Tracking</span>
                       </div>
                     </div>
                   </div>
                   <Link href="#features" passHref>
-                    <Button className="bg-white text-[#3cdd74] hover:bg-gray-100 font-semibold mt-6 w-full sm:w-auto rounded-xl">
+                    <Button className="bg-[#3cdd74] text-white hover:bg-[#2bb85e] font-semibold mt-6 w-full sm:w-auto rounded-xl">
                       Start Your Health Journey
                       <ArrowRight className="w-4 h-4 ml-2" />
                     </Button>
@@ -315,7 +314,8 @@ export default function Home() {
         </div>
       </section>
 
-      <Footer />
-    </div>
+          </div>
   )
 }
+
+

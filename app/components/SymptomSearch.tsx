@@ -99,9 +99,9 @@ export default function SymptomSearch() {
       )
         ? "high"
         : result.possibleCauses.some(
-              (cause) =>
-                cause.likelihood.toLowerCase().includes("medium") || cause.likelihood.toLowerCase().includes("likely"),
-            )
+          (cause) =>
+            cause.likelihood.toLowerCase().includes("medium") || cause.likelihood.toLowerCase().includes("likely"),
+        )
           ? "medium"
           : "low",
     }
@@ -231,14 +231,9 @@ export default function SymptomSearch() {
         {/* Header */}
         <div className="mb-6 md:mb-8">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-4 md:mb-6 gap-4">
-            <div className="flex items-center">
-              <div className="w-12 h-12 md:w-16 md:h-16 bg-gradient-to-br from-purple-500 to-purple-700 rounded-2xl flex items-center justify-center mr-3 md:mr-4 shadow-lg">
-                <Search className="w-6 h-6 md:w-8 md:h-8 text-white" />
-              </div>
-              <div>
-                <h1 className="text-2xl md:text-4xl font-bold text-gray-800">Symptom Intelligence</h1>
-                <p className="text-gray-600 text-sm md:text-base">AI-powered symptom analysis and medical guidance</p>
-              </div>
+            <div className="flex flex-col mb-4">
+              <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-gray-900 mb-2">Symptom Intelligence</h1>
+              <p className="text-gray-500 text-base sm:text-lg">AI-powered symptom analysis and medical guidance</p>
             </div>
 
             <div className="flex gap-2">
@@ -257,23 +252,23 @@ export default function SymptomSearch() {
 
           {/* Quick Stats */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-6 mb-6 md:mb-8">
-            <Card className="bg-gradient-to-br from-purple-500 to-purple-600 text-white border-0">
+            <Card className="bg-white border border-[#3cdd74]/15 shadow-sm rounded-2xl">
               <CardContent className="p-4 md:p-6">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-purple-100 text-xs md:text-sm">Total Searches</p>
+                    <p className="text-gray-500 font-medium text-xs md:text-sm">Total Searches</p>
                     <p className="text-xl md:text-2xl font-bold">{history.length}</p>
                   </div>
-                  <Search className="w-6 h-6 md:w-8 md:h-8 text-purple-200" />
+                  <Search className="w-6 h-6 md:w-8 md:h-8 text-[#3cdd74]" />
                 </div>
               </CardContent>
             </Card>
 
-            <Card className="bg-gradient-to-br from-blue-500 to-blue-600 text-white border-0">
+            <Card className="bg-white border border-[#3cdd74]/15 shadow-sm rounded-2xl">
               <CardContent className="p-4 md:p-6">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-blue-100 text-xs md:text-sm">This Week</p>
+                    <p className="text-gray-500 font-medium text-xs md:text-sm">This Week</p>
                     <p className="text-xl md:text-2xl font-bold">
                       {
                         history.filter((h) => {
@@ -284,35 +279,35 @@ export default function SymptomSearch() {
                       }
                     </p>
                   </div>
-                  <Clock className="w-6 h-6 md:w-8 md:h-8 text-blue-200" />
+                  <Clock className="w-6 h-6 md:w-8 md:h-8 text-[#3cdd74]" />
                 </div>
               </CardContent>
             </Card>
 
-            <Card className="bg-gradient-to-br from-green-500 to-green-600 text-white border-0">
+            <Card className="bg-white border border-[#3cdd74]/15 shadow-sm rounded-2xl">
               <CardContent className="p-4 md:p-6">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-green-100 text-xs md:text-sm">Low Risk</p>
+                    <p className="text-gray-500 font-medium text-xs md:text-sm">Low Risk</p>
                     <p className="text-xl md:text-2xl font-bold">
                       {history.filter((h) => h.severity === "low").length}
                     </p>
                   </div>
-                  <BookOpen className="w-6 h-6 md:w-8 md:h-8 text-green-200" />
+                  <BookOpen className="w-6 h-6 md:w-8 md:h-8 text-[#3cdd74]" />
                 </div>
               </CardContent>
             </Card>
 
-            <Card className="bg-gradient-to-br from-red-500 to-red-600 text-white border-0">
+            <Card className="bg-white border border-red-200 shadow-sm rounded-2xl">
               <CardContent className="p-4 md:p-6">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-red-100 text-xs md:text-sm">High Priority</p>
+                    <p className="text-gray-500 font-medium text-xs md:text-sm">High Priority</p>
                     <p className="text-xl md:text-2xl font-bold">
                       {history.filter((h) => h.severity === "high").length}
                     </p>
                   </div>
-                  <AlertTriangle className="w-6 h-6 md:w-8 md:h-8 text-red-200" />
+                  <AlertTriangle className="w-6 h-6 md:w-8 md:h-8 text-red-500" />
                 </div>
               </CardContent>
             </Card>
@@ -334,7 +329,7 @@ export default function SymptomSearch() {
 
           <TabsContent value="search" className="space-y-4 md:space-y-6">
             {/* Search Interface */}
-            <Card className="shadow-xl border-0 bg-white/80 backdrop-blur-sm">
+            <Card className="shadow-sm border border-gray-200 bg-white">
               <CardHeader className="pb-4">
                 <CardTitle className="text-xl md:text-2xl text-center">Describe Your Symptoms</CardTitle>
               </CardHeader>
@@ -346,7 +341,7 @@ export default function SymptomSearch() {
                       value={searchTerm}
                       onChange={(e) => setSearchTerm(e.target.value)}
                       placeholder="Enter your symptoms (e.g., headache, fever, cough)..."
-                      className="py-3 md:py-4 text-base md:text-lg rounded-xl border-2 focus:border-purple-300 w-full pr-12"
+                      className="py-3 md:py-4 text-base md:text-lg rounded-xl border-2 focus:border-[#3cdd74] focus:ring-[#3cdd74]/20 w-full pr-12"
                       onKeyPress={(e) => e.key === "Enter" && !isLoading && handleSearch()}
                     />
                     <div className="absolute right-3 top-1/2 transform -translate-y-1/2">
@@ -357,7 +352,7 @@ export default function SymptomSearch() {
                     onClick={() => handleSearch()}
                     disabled={isLoading || !searchTerm.trim()}
                     size="lg"
-                    className="bg-gradient-to-r from-purple-500 to-purple-600 hover:from-purple-600 hover:to-purple-700 px-6 md:px-8 py-3 md:py-4 rounded-xl w-full sm:w-auto"
+                    className="bg-gradient-to-r from-[#3cdd74] to-[#2bb85e] hover:from-[#2bb85e] hover:to-[#1a9a4a] px-6 md:px-8 py-3 md:py-4 rounded-xl w-full sm:w-auto"
                   >
                     {isLoading ? (
                       <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
@@ -376,7 +371,7 @@ export default function SymptomSearch() {
                       <span className="text-sm text-gray-600">Analyzing symptoms...</span>
                       <span className="text-sm text-gray-600">{searchProgress}%</span>
                     </div>
-                    <Progress value={searchProgress} className="bg-purple-100" />
+                    <Progress value={searchProgress} className="bg-[#edfaf2] [&>div]:bg-[#3cdd74]" />
                   </div>
                 )}
 
@@ -390,7 +385,7 @@ export default function SymptomSearch() {
                         variant="outline"
                         size="sm"
                         onClick={() => handleSearch(symptom)}
-                        className="hover:bg-purple-50 hover:border-purple-300 text-xs md:text-sm"
+                        className="hover:bg-[#edfaf2] hover:border-[#3cdd74] hover:text-[#2bb85e] text-xs md:text-sm"
                         disabled={isLoading}
                       >
                         {symptom}
@@ -403,7 +398,7 @@ export default function SymptomSearch() {
 
             {/* Error Display */}
             {error && (
-              <Card className="border-red-200 bg-red-50 shadow-xl">
+              <Card className="bg-white border border-red-200 shadow-xl">
                 <CardContent className="p-4 md:p-6">
                   <div className="flex items-center gap-3 text-red-800">
                     <AlertTriangle className="w-5 h-5 md:w-6 md:h-6" />
@@ -421,9 +416,9 @@ export default function SymptomSearch() {
                 transition={{ duration: 0.6 }}
                 className="grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-6"
               >
-                <Card className="shadow-xl border-0 bg-white/80 backdrop-blur-sm">
+                <Card className="shadow-sm border border-gray-200 bg-white">
                   <CardHeader className="pb-4">
-                    <CardTitle className="flex items-center gap-2 text-blue-600 text-lg md:text-xl">
+                    <CardTitle className="flex items-center gap-2 text-gray-800 text-lg md:text-xl">
                       <BookOpen className="w-4 h-4 md:w-5 md:h-5" />
                       Possible Causes
                     </CardTitle>
@@ -436,7 +431,7 @@ export default function SymptomSearch() {
                           initial={{ opacity: 0, x: -20 }}
                           animate={{ opacity: 1, x: 0 }}
                           transition={{ delay: index * 0.1 }}
-                          className="p-3 md:p-4 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-xl border border-blue-200"
+                          className="p-3 md:p-4 bg-gradient-to-r white rounded-xl border border-[#3cdd74]/15 shadow-sm"
                         >
                           <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-2 gap-2">
                             <h4 className="font-semibold text-gray-800 text-sm md:text-base">{cause.cause}</h4>
@@ -450,15 +445,15 @@ export default function SymptomSearch() {
                   </CardContent>
                 </Card>
 
-                <Card className="shadow-xl border-0 bg-white/80 backdrop-blur-sm">
+                <Card className="shadow-sm border border-gray-200 bg-white">
                   <CardHeader className="pb-4">
-                    <CardTitle className="flex items-center gap-2 text-orange-600 text-lg md:text-xl">
+                    <CardTitle className="flex items-center gap-2 text-gray-800 text-lg md:text-xl">
                       <Clock className="w-4 h-4 md:w-5 md:h-5" />
                       When to Seek Medical Attention
                     </CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <div className="p-3 md:p-4 bg-gradient-to-r from-orange-50 to-red-50 rounded-xl border border-orange-200 mb-4 md:mb-6">
+                    <div className="p-3 md:p-4 bg-gradient-to-r #edfaf2 rounded-xl border border-[#3cdd74]/15 mb-4 md:mb-6">
                       <div className="text-sm md:text-base">
                         <MarkdownRenderer content={searchResults.whenToSeekMedicalAttention} />
                       </div>
@@ -486,7 +481,7 @@ export default function SymptomSearch() {
 
             {/* No Results State */}
             {!searchResults && !isLoading && !error && (
-              <Card className="shadow-xl border-0 bg-white/80 backdrop-blur-sm">
+              <Card className="shadow-sm border border-gray-200 bg-white">
                 <CardContent className="p-8 md:p-12 text-center">
                   <Search className="w-12 h-12 md:w-16 md:h-16 mx-auto mb-4 text-gray-300" />
                   <h3 className="text-lg md:text-xl font-semibold text-gray-600 mb-2">Ready to Help</h3>
@@ -507,7 +502,7 @@ export default function SymptomSearch() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: index * 0.1 }}
                 >
-                  <Card className="shadow-xl border-0 bg-white/80 backdrop-blur-sm h-full">
+                  <Card className="shadow-sm border border-gray-200 bg-white h-full">
                     <CardHeader className="pb-3">
                       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                         <CardTitle className="text-base md:text-lg truncate">{item.symptom}</CardTitle>
@@ -566,7 +561,7 @@ export default function SymptomSearch() {
 
           <TabsContent value="emergency" className="space-y-4 md:space-y-6">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-6">
-              <Card className="shadow-xl border-0 bg-gradient-to-br from-red-500 to-red-600 text-white">
+              <Card className="shadow-sm border-0 bg-gradient-to-br from-red-500 to-red-600 text-white">
                 <CardHeader className="pb-4">
                   <CardTitle className="flex items-center gap-2 text-lg md:text-xl">
                     <AlertTriangle className="w-5 h-5 md:w-6 md:h-6" />
@@ -574,7 +569,7 @@ export default function SymptomSearch() {
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <p className="text-red-100 mb-4 text-sm md:text-base">Call 112 immediately if experiencing:</p>
+                  <p className="text-gray-500 font-medium mb-4 text-sm md:text-base">Call 112 immediately if experiencing:</p>
                   <ul className="space-y-2">
                     {[
                       "Chest pain or pressure",
@@ -587,7 +582,7 @@ export default function SymptomSearch() {
                       "Poisoning",
                     ].map((symptom, index) => (
                       <li key={index} className="flex items-center gap-2 text-sm md:text-base">
-                        <AlertTriangle className="w-3 h-3 md:w-4 md:h-4 text-red-200 flex-shrink-0" />
+                        <AlertTriangle className="w-3 h-3 md:w-4 md:h-4 text-red-500 flex-shrink-0" />
                         <span>{symptom}</span>
                       </li>
                     ))}
@@ -595,9 +590,9 @@ export default function SymptomSearch() {
                 </CardContent>
               </Card>
 
-              <Card className="shadow-xl border-0 bg-white/80 backdrop-blur-sm">
+              <Card className="shadow-sm border border-gray-200 bg-white">
                 <CardHeader className="pb-4">
-                  <CardTitle className="text-blue-600 text-lg md:text-xl">Emergency Contacts</CardTitle>
+                  <CardTitle className="text-gray-800 text-lg md:text-xl">Emergency Contacts</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <div className="grid grid-cols-1 gap-4">
@@ -607,15 +602,15 @@ export default function SymptomSearch() {
                       <p className="text-xs md:text-sm text-red-600">For life-threatening emergencies</p>
                     </div>
 
-                    <div className="p-3 md:p-4 bg-blue-50 rounded-xl border border-blue-200">
+                    <div className="p-3 md:p-4 bg-blue-50 rounded-xl border border-[#3cdd74]/15 shadow-sm">
                       <h4 className="font-bold text-blue-800 text-sm md:text-base">Poison Control</h4>
-                      <p className="text-lg md:text-xl font-bold text-blue-600">1-800-222-1222</p>
-                      <p className="text-xs md:text-sm text-blue-600">24/7 poison emergency helpline</p>
+                      <p className="text-lg md:text-xl font-bold text-gray-800">1-800-222-1222</p>
+                      <p className="text-xs md:text-sm text-gray-800">24/7 poison emergency helpline</p>
                     </div>
 
                     <div className="p-3 md:p-4 bg-green-50 rounded-xl border border-green-200">
                       <h4 className="font-bold text-green-800 text-sm md:text-base">Crisis Text Line</h4>
-                      <p className="text-lg md:text-xl font-bold text-green-600">Text HOME to 741741</p>
+                      <p className="text-lg md:text-xl font-bold text-green-600">14416</p>
                       <p className="text-xs md:text-sm text-green-600">Mental health crisis support</p>
                     </div>
                   </div>
@@ -668,3 +663,4 @@ export default function SymptomSearch() {
     </div>
   )
 }
+

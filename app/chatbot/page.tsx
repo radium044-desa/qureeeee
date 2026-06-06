@@ -1,6 +1,5 @@
 import type { Metadata } from "next"
 import Header from "../components/Header"
-import Footer from "../components/Footer"
 import AIChatBot from "../components/AIChatBot"
 
 export const metadata: Metadata = {
@@ -12,10 +11,10 @@ export default function ChatbotPage() {
   return (
     <div className="min-h-screen bg-[#edfaf2]">
       <Header />
-      <main className="container mx-auto px-4 py-8">
+      <main className="container mx-auto px-4 py-4 md:py-8">
         <AIChatBot />
       </main>
-      <Footer />
-    </div>
+          </div>
   )
 }
+

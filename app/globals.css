@@ -436,3 +436,21 @@
   top: 0;
   left: 0;
 }
+
+/* Leaflet mobile fixes */
+.leaflet-container {
+  width: 100% !important;
+  height: 100% !important;
+  touch-action: pan-x pan-y;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.leaflet-control-zoom {
+  border: none !important;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12) !important;
+}
+
+/* Prevent iOS rubber-banding on sub-pages */
+.leaflet-container * {
+  -webkit-overflow-scrolling: auto;
+}

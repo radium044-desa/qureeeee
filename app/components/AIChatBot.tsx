@@ -156,14 +156,9 @@ export default function AIChatBot() {
   return (
     <div className="max-w-4xl mx-auto px-4">
       <div className="mb-4 md:mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div className="flex items-center">
-          <div className="w-10 h-10 md:w-12 md:h-12 bg-[#3cdd74] rounded-xl flex items-center justify-center mr-3 md:mr-4">
-            <MessageCircle className="w-5 h-5 md:w-6 md:h-6 text-white" />
-          </div>
-          <div>
-            <h1 className="text-2xl md:text-3xl font-bold text-gray-800">AI Health Assistant</h1>
-            <p className="text-gray-600 text-sm md:text-base">Get personalized health guidance</p>
-          </div>
+        <div className="flex flex-col mb-4">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-gray-900 mb-2">AI Health Assistant</h1>
+          <p className="text-gray-500 text-base sm:text-lg">Get personalized health guidance</p>
         </div>
         <div className="flex gap-2">
           <Button onClick={exportChat} variant="outline" size="sm" className="flex-1 sm:flex-none bg-transparent">
@@ -177,7 +172,7 @@ export default function AIChatBot() {
         </div>
       </div>
 
-      <Card className="h-[calc(100vh-200px)] md:h-[600px] flex flex-col shadow-xl border-0 bg-white/80 backdrop-blur-sm">
+      <Card className="h-[calc(100vh-260px)] sm:h-[calc(100vh-220px)] md:h-[600px] flex flex-col shadow-sm border border-gray-200 bg-white">
         <CardHeader className="border-b pb-3 md:pb-4">
           <CardTitle className="flex items-center gap-2 text-base md:text-lg">
             <Bot className="w-4 h-4 md:w-5 md:h-5 text-[#3cdd74]" />

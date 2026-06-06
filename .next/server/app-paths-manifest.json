@@ -2,7 +2,7 @@
   "/_not-found/page": "app/_not-found/page.js",
   "/page": "app/page.js",
   "/symptoms/page": "app/symptoms/page.js",
-  "/chatbot/page": "app/chatbot/page.js",
   "/medimap/page": "app/medimap/page.js",
-  "/api/chatbot/route": "app/api/chatbot/route.js"
+  "/api-portal/page": "app/api-portal/page.js",
+  "/chatbot/page": "app/chatbot/page.js"
 }

@@ -1,6 +1,5 @@
 import type { Metadata } from "next"
 import Header from "../components/Header"
-import Footer from "../components/Footer"
 import dynamic from "next/dynamic"
 
 const MediMap = dynamic(() => import("../components/MediMap"), {
@@ -24,10 +23,10 @@ export default function MediMapPage() {
   return (
     <div className="min-h-screen bg-[#edfaf2]">
       <Header />
-      <main className="container mx-auto px-4 py-8">
+      <main className="container mx-auto px-4 py-4 md:py-8">
         <MediMap />
       </main>
-      <Footer />
-    </div>
+          </div>
   )
 }
+

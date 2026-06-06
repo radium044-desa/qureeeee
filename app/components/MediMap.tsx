@@ -57,13 +57,27 @@ function MediMapInner() {
       }).addTo(map)
 
       mapRef.current = map
+
+      // Fix Leaflet rendering on mobile — tiles may not load until resize
+      setTimeout(() => {
+        map.invalidateSize()
+      }, 200)
+
       setMapReady(true)
     }
 
+    function handleResize() {
+      if (mapRef.current) {
+        mapRef.current.invalidateSize()
+      }
+    }
+
     initMap()
+    window.addEventListener("resize", handleResize)
 
     return () => {
       cancelled = true
+      window.removeEventListener("resize", handleResize)
       if (mapRef.current) {
         mapRef.current.remove()
         mapRef.current = null
@@ -235,14 +249,9 @@ function MediMapInner() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
       >
-        <div className="flex items-center gap-3 mb-2">
-          <div className="w-12 h-12 rounded-2xl bg-[#3cdd74]/10 flex items-center justify-center">
-            <MapPin className="w-6 h-6 text-[#3cdd74]" />
-          </div>
-          <div>
-            <h1 className="text-3xl font-bold text-gray-800">MediMap</h1>
-            <p className="text-gray-500">Find hospitals and medical facilities near you</p>
-          </div>
+        <div className="flex flex-col mb-4">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-gray-900 mb-2">MediMap</h1>
+          <p className="text-gray-500 text-base sm:text-lg">Find hospitals and medical facilities near you</p>
         </div>
       </motion.div>
 
@@ -251,9 +260,9 @@ function MediMapInner() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, delay: 0.1 }}
-        className="flex flex-wrap items-center gap-4 p-4 bg-white rounded-2xl shadow-soft border border-[#3cdd74]/10"
+        className="flex flex-wrap items-center gap-4 p-4 bg-white rounded-2xl border border-gray-200"
       >
-        <div className="flex items-center gap-3 flex-1 min-w-[200px]">
+        <div className="flex items-center gap-3 flex-1 min-w-0">
           <label className="text-sm font-medium text-gray-600 whitespace-nowrap">
             Search radius:
           </label>
@@ -291,47 +300,76 @@ function MediMapInner() {
         </motion.div>
       )}
 
-      {/* Map container */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, delay: 0.2 }}
-        className="relative rounded-2xl overflow-hidden shadow-lg border border-[#3cdd74]/10"
-        style={{ height: "65vh", minHeight: "400px" }}
-      >
-        <div ref={mapContainerRef} className="w-full h-full" />
+      <div className="flex flex-col lg:flex-row gap-6">
+        {/* Map container */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+          className="relative rounded-2xl overflow-hidden border border-gray-200 flex-1 h-[50vh] lg:h-[65vh] min-h-[300px]"
+        >
+          <div ref={mapContainerRef} className="w-full h-full" />
 
-        {/* Loading overlay */}
-        {loading && (
-          <div className="absolute inset-0 bg-white/60 backdrop-blur-sm flex items-center justify-center z-[1000]">
-            <div className="flex items-center gap-3 bg-white px-6 py-3 rounded-2xl shadow-lg">
-              <Loader2 className="w-5 h-5 animate-spin text-[#3cdd74]" />
-              <span className="text-gray-600 font-medium">Finding hospitals...</span>
+          {/* Loading overlay */}
+          {loading && (
+            <div className="absolute inset-0 bg-white/90 flex items-center justify-center z-[1000]">
+              <div className="flex items-center gap-3 bg-white px-6 py-3 rounded-2xl border border-gray-200">
+                <Loader2 className="w-5 h-5 animate-spin text-[#3cdd74]" />
+                <span className="text-gray-600 font-medium">Finding hospitals...</span>
+              </div>
             </div>
+          )}
+        </motion.div>
+
+        {/* Hospital list */}
+        <motion.div
+          initial={{ opacity: 0, x: 20 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.6, delay: 0.3 }}
+          className="w-full lg:w-[350px] flex flex-col gap-4 order-first lg:order-last"
+        >
+          <div className="flex items-center justify-between px-2">
+            <h2 className="text-lg font-black text-gray-900">Nearby Hospitals</h2>
+            {!loading && hospitals.length > 0 && (
+              <span className="text-sm font-semibold text-[#3cdd74] bg-[#edfaf2] px-3 py-1 rounded-full">
+                {hospitals.length} found
+              </span>
+            )}
           </div>
-        )}
-      </motion.div>
-
-      {/* Results summary */}
-      {!loading && hospitals.length > 0 && (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          className="text-center text-sm text-gray-500"
-        >
-          Found <span className="font-semibold text-[#3cdd74]">{hospitals.length}</span> hospital{hospitals.length !== 1 ? "s" : ""} within {radius / 1000}km
+          
+          <div className="flex-1 overflow-y-auto max-h-[40vh] lg:max-h-[65vh] pr-2 space-y-3 lg:space-y-4 custom-scrollbar">
+            {loading ? (
+              <div className="flex items-center justify-center h-40">
+                <Loader2 className="w-6 h-6 animate-spin text-[#3cdd74]" />
+              </div>
+            ) : hospitals.length > 0 ? (
+              hospitals.map((h, i) => (
+                <div key={h.id || i} className="p-4 bg-white rounded-2xl shadow-sm border border-[#3cdd74]/15 hover:border-[#3cdd74]/40 transition-colors flex flex-col gap-2">
+                  <h3 className="font-bold text-gray-800 text-sm">{h.name}</h3>
+                  {h.address && <p className="text-xs text-gray-500 leading-relaxed">{h.address}</p>}
+                  {h.phone && <p className="text-xs text-[#3cdd74] font-medium">{h.phone}</p>}
+                  <a
+                    href={`https://www.google.com/maps/dir/?api=1&destination=${h.lat},${h.lon}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-2 flex items-center justify-center gap-2 text-xs font-semibold py-2.5 px-4 bg-[#edfaf2] hover:bg-[#3cdd74] hover:text-white text-[#2bb85e] rounded-xl transition-all duration-300"
+                  >
+                    <Navigation className="w-3.5 h-3.5" />
+                    Get Directions
+                  </a>
+                </div>
+              ))
+            ) : (
+              !error && (
+                <div className="flex flex-col items-center justify-center h-40 text-center px-4">
+                  <p className="text-gray-500 text-sm">No hospitals found within {radius / 1000}km.</p>
+                  <p className="text-gray-400 text-xs mt-1">Try increasing the search radius.</p>
+                </div>
+              )
+            )}
+          </div>
         </motion.div>
-      )}
-
-      {!loading && hospitals.length === 0 && !error && (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          className="text-center text-sm text-gray-500 py-4"
-        >
-          No hospitals found within {radius / 1000}km. Try increasing the search radius.
-        </motion.div>
-      )}
+      </div>
     </div>
   )
 }
